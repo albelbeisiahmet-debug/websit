@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" fill="none" role="img" aria-label="Target Agency logo mark">
+  <defs>
+    <!-- Main gold gradient — follows arrow direction (bottom-left to top-right) -->
+    <linearGradient id="goldMain" x1="50" y1="275" x2="230" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#9A7214"/>
+      <stop offset="25%"  stop-color="#C9A227"/>
+      <stop offset="55%"  stop-color="#F0D060"/>
+      <stop offset="80%"  stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#E8C84A"/>
+    </linearGradient>
+    <!-- Slightly offset gradient for the diamond to give subtle depth -->
+    <linearGradient id="goldDiamond" x1="80" y1="250" x2="200" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#B8941E"/>
+      <stop offset="40%"  stop-color="#D4AF37"/>
+      <stop offset="70%"  stop-color="#ECD04E"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── Arrow shaft ─────────────────────────────
+       Runs from lower-left (50, 275) to upper-right (230, 30).
+       Drawn first so diamond outline sits on top at intersections.
+  ──────────────────────────────────────────────── -->
+  <line
+    x1="50"  y1="275"
+    x2="210" y2="42"
+    stroke="url(#goldMain)"
+    stroke-width="13"
+    stroke-linecap="butt"
+  />
+
+  <!-- ── Diamond outline (rhombus) ──────────────
+       Center (140, 168). Half-width 62, half-height 89.
+       Top (140,79) · Right (202,168) · Bottom (140,257) · Left (78,168)
+  ──────────────────────────────────────────────── -->
+  <path
+    d="M140,79 L202,168 L140,257 L78,168 Z"
+    stroke="url(#goldDiamond)"
+    stroke-width="13"
+    stroke-linejoin="miter"
+  />
+
+  <!-- ── Arrowhead ────────────────────────────────
+       Arrow direction vector: (230-50, 30-275) = (180, -245)
+       Magnitude ≈ 304  |  unit = (0.592, -0.806)
+       Perp unit = (0.806, 0.592)
+
+       Tip at (230, 30).
+       Back 38 units:  (230 - 38·0.592,  30 + 38·0.806) = (207.5, 60.6)
+       Wing half-span 20 units:
+         Left  = (207.5 + 20·0.806,  60.6 + 20·0.592) = (223.6, 72.4)
+         Right = (207.5 - 20·0.806,  60.6 - 20·0.592) = (191.4, 48.8)
+  ──────────────────────────────────────────────── -->
+  <polygon
+    points="230,30 223.6,72.4 191.4,48.8"
+    fill="url(#goldMain)"
+    stroke="url(#goldMain)"
+    stroke-linejoin="miter"
+    stroke-width="1"
+  />
+</svg>

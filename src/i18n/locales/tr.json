@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "siteName": "Target Agency",
+    "defaultTitle": "Target Agency | Dijital Pazarlama & Yaratıcı Çözümler",
+    "defaultDescription": "Web geliştirme, marka kimliği, yapay zeka çözümleri ve büyüme stratejileri konusunda uzman premium dijital pazarlama ajansı.",
+    "ogImageAlt": "Target Agency — Dijital Pazarlama"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımızda",
+    "services": "Hizmetler",
+    "portfolio": "Portfolyo",
+    "caseStudies": "Vaka Çalışmaları",
+    "pricing": "Fiyatlandırma",
+    "blog": "Blog",
+    "contact": "İletişim",
+    "bookMeeting": "Toplantı Planla",
+    "login": "Giriş Yap",
+    "register": "Kayıt Ol",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "logout": "Çıkış Yap",
+    "aiSolutions": "Yapay Zeka Çözümleri",
+    "webDevelopment": "Web Geliştirme",
+    "branding": "Marka Kimliği",
+    "digitalMarketing": "Dijital Pazarlama",
+    "socialMedia": "Sosyal Medya",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
+  },
+  "hero": {
+    "badge": "Premium Dijital Ajans",
+    "heading": "Pazarlara Hükmeden",
+    "headingAccent": "Markalar İnşa Ediyoruz",
+    "subheading": "Target Agency, markanızı yükseltmek ve üstel büyüme sağlamak için strateji, tasarım ve son teknoloji bir araya getiriyor.",
+    "cta": "Projenizi Başlatın",
+    "ctaSecondary": "Çalışmalarımızı Görün",
+    "scrollHint": "Keşfetmek için kaydırın"
+  },
+  "services": {
+    "heading": "Hizmetlerimiz",
+    "subheading": "Büyüme için tasarlanmış uçtan uca dijital çözümler",
+    "webDev": {
+      "title": "Web Geliştirme",
+      "description": "En son teknolojilerle inşa edilmiş, piksel mükemmeliyetinde, performans odaklı web siteleri ve uygulamalar."
+    },
+    "branding": {
+      "title": "Marka & Kimlik",
+      "description": "Markanızın değerlerini ileten ve hedef kitlenizi büyüleyen özgün görsel kimlikler."
+    },
+    "digitalMarketing": {
+      "title": "Dijital Pazarlama",
+      "description": "Erişiminizi genişleten ve ziyaretçileri sadık müşterilere dönüştüren veri odaklı pazarlama stratejileri."
+    },
+    "socialMedia": {
+      "title": "Sosyal Medya",
+      "description": "Topluluklar oluşturan ve marka sesinizi güçlendiren stratejik sosyal medya yönetimi."
+    },
+    "aiSolutions": {
+      "title": "Yapay Zeka Çözümleri",
+      "description": "İşletmenize rekabet avantajı sağlayan akıllı otomasyon ve yapay zeka destekli araçlar."
+    },
+    "seo": {
+      "title": "SEO & Büyüme",
+      "description": "Sizi üst sıralara taşıyan ve sürdürülebilir organik büyüme sağlayan teknik SEO ve içerik stratejileri."
+    },
+    "learnMore": "Daha fazla bilgi",
+    "viewAll": "Tüm hizmetleri gör"
+  },
+  "about": {
+    "heading": "Target Agency Hakkında",
+    "subheading": "Sonuçlara takıntılı dijital stratejistler, tasarımcılar ve mühendislerden oluşan bir ekibiz.",
+    "story": "Premium dijital çözümleri demokratikleştirme misyonuyla kurulan Target Agency, Türkiye ve Orta Doğu'daki hırslı işletmelerin güvenilir ortağına dönüştü.",
+    "mission": "Misyonumuz",
+    "missionText": "Markalara gerçek, ölçülebilir büyüme sağlayan dünya standartlarında dijital çözümler sunmak.",
+    "vision": "Vizyonumuz",
+    "visionText": "Yenilik ve olağanüstü sonuçlarla tanınan, bölgenin en güvenilir dijital ajansı olmak.",
+    "values": "Değerlerimiz",
+    "stats": {
+      "projects": "Teslim Edilen Proje",
+      "clients": "Mutlu Müşteri",
+      "experience": "Yıllık Deneyim",
+      "team": "Ekip Üyesi"
+    }
+  },
+  "portfolio": {
+    "heading": "Portfolyomuz",
+    "subheading": "Sektörler genelinde en iyi çalışmalarımızdan bir seçki",
+    "viewCase": "Vaka Çalışmasını Gör",
+    "viewProject": "Projeyi Gör",
+    "allProjects": "Tüm Projeler",
+    "filterAll": "Tümü",
+    "noProjects": "Proje bulunamadı."
+  },
+  "pricing": {
+    "heading": "Şeffaf Fiyatlandırma",
+    "subheading": "Hedeflerinize uygun planı seçin",
+    "monthly": "Aylık",
+    "annual": "Yıllık",
+    "save": "%20 Tasarruf",
+    "popular": "En Çok Tercih",
+    "getStarted": "Başlayın",
+    "contactUs": "Bize Ulaşın",
+    "custom": "Özel",
+    "customText": "Benzersiz bir şeye ihtiyacınız mı? Konuşalım.",
+    "features": "Tüm özellikler dahil:",
+    "perMonth": "/ay"
+  },
+  "blog": {
+    "heading": "Görüşler & Fikirler",
+    "subheading": "Uzman ekibimizden düşünce liderliği",
+    "readMore": "Makaleyi Oku",
+    "readTime": "{minutes} dk okuma",
+    "byAuthor": "{author} tarafından",
+    "noArticles": "Makale bulunamadı.",
+    "searchPlaceholder": "Makale ara...",
+    "allCategories": "Tüm Kategoriler"
+  },
+  "faq": {
+    "heading": "Sıkça Sorulan Sorular",
+    "subheading": "Bizimle çalışma hakkında bilmeniz gereken her şey",
+    "contactPrompt": "Hâlâ sorunuz mu var?",
+    "contactLink": "Ekibimizle iletişime geçin"
+  },
+  "contact": {
+    "heading": "Birlikte Çalışalım",
+    "subheading": "Projeniz hakkında bize bilgi verin, 24 saat içinde geri döneceğiz.",
+    "name": "Ad Soyad",
+    "namePlaceholder": "Ahmet Yılmaz",
+    "email": "E-posta Adresi",
+    "emailPlaceholder": "ahmet@sirket.com",
+    "phone": "Telefon Numarası",
+    "phonePlaceholder": "+90 500 000 00 00",
+    "subject": "Konu",
+    "subjectPlaceholder": "Nasıl yardımcı olabiliriz?",
+    "message": "Mesaj",
+    "messagePlaceholder": "Projeniz hakkında bilgi verin...",
+    "send": "Mesaj Gönder",
+    "sending": "Gönderiliyor...",
+    "success": "Mesaj gönderildi! Kısa süre içinde iletişime geçeceğiz.",
+    "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
+    "orContact": "Ya da doğrudan ulaşın",
+    "followUs": "Bizi Takip Edin"
+  },
+  "booking": {
+    "heading": "Ücretsiz Danışmanlık Randevusu Alın",
+    "subheading": "Ekibimizle 30 dakikalık strateji görüşmesi planlayın.",
+    "selectService": "Hizmet Seçin",
+    "selectDate": "Tarih Seçin",
+    "selectTime": "Saat Seçin",
+    "yourDetails": "Bilgileriniz",
+    "name": "Ad Soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "company": "Şirket (isteğe bağlı)",
+    "message": "Ek Notlar",
+    "confirm": "Randevuyu Onayla",
+    "success": "Randevu onaylandı! Detaylar için e-postanızı kontrol edin.",
+    "error": "Randevu tamamlanamadı. Lütfen tekrar deneyin.",
+    "noSlots": "Bu tarih için uygun slot bulunamadı."
+  },
+  "auth": {
+    "login": "Tekrar Hoşgeldiniz",
+    "loginSub": "Hesabınıza giriş yapın",
+    "register": "Hesap Oluştur",
+    "registerSub": "Target Agency'ye katılın",
+    "email": "E-posta",
+    "password": "Şifre",
+    "confirmPassword": "Şifreyi Onayla",
+    "name": "Ad Soyad",
+    "forgotPassword": "Şifremi unuttum?",
+    "signIn": "Giriş Yap",
+    "signUp": "Hesap Oluştur",
+    "orContinueWith": "Veya şununla devam et",
+    "alreadyHaveAccount": "Zaten hesabınız var mı?",
+    "noAccount": "Hesabınız yok mu?",
+    "signInLink": "Giriş yapın",
+    "signUpLink": "Kayıt olun"
+  },
+  "errors": {
+    "required": "Bu alan zorunludur",
+    "invalidEmail": "Geçerli bir e-posta adresi girin",
+    "minLength": "En az {min} karakter olmalıdır",
+    "maxLength": "En fazla {max} karakter olmalıdır",
+    "passwordMismatch": "Şifreler eşleşmiyor",
+    "generic": "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.",
+    "notFound": "Sayfa bulunamadı",
+    "notFoundDesc": "Aradığınız sayfa mevcut değil.",
+    "backHome": "Ana Sayfaya Dön"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "learnMore": "Daha Fazla",
+    "viewAll": "Tümünü Gör",
+    "seeMore": "Daha Fazla Gör",
+    "close": "Kapat",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "create": "Oluştur",
+    "search": "Ara",
+    "filter": "Filtrele",
+    "sort": "Sırala",
+    "next": "Sonraki",
+    "previous": "Önceki",
+    "backToTop": "Başa dön",
+    "copiedToClipboard": "Kopyalandı!",
+    "language": "Dil",
+    "theme": "Tema"
+  },
+  "footer": {
+    "tagline": "Dijital mükemmeliyetle markaları yükseltiyoruz.",
+    "company": "Şirket",
+    "services": "Hizmetler",
+    "connect": "Bağlantı",
+    "legal": "Yasal",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları",
+    "cookies": "Çerez Politikası",
+    "allRights": "Tüm hakları saklıdır.",
+    "madeWith": "hassasiyetle yapıldı"
+  }
+}

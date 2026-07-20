@@ -1,0 +1,485 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// ─────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────
+
+enum Role {
+  USER
+  CLIENT
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum ProjectStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+  FEATURED
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL
+  WON
+  LOST
+}
+
+enum LogLevel {
+  INFO
+  WARN
+  ERROR
+}
+
+// ─────────────────────────────────────────────
+// AUTH MODELS
+// ─────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          Role      @default(USER)
+  phone         String?
+  company       String?
+  active        Boolean   @default(true)
+
+  accounts Account[]
+  sessions Session[]
+  bookings Booking[]
+  messages Message[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([role])
+  @@index([active])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─────────────────────────────────────────────
+// CONTENT MODELS
+// ─────────────────────────────────────────────
+
+model Service {
+  id       String  @id @default(cuid())
+  slug     String  @unique
+  icon     String?
+  order    Int     @default(0)
+  featured Boolean @default(false)
+  active   Boolean @default(true)
+
+  title       Json
+  description Json
+  features    Json?
+  excerpt     Json?
+
+  projects Project[]
+  bookings Booking[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+  @@index([order])
+  @@index([active])
+  @@index([featured])
+}
+
+model Project {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  serviceId String?
+  status    ProjectStatus @default(DRAFT)
+  featured  Boolean       @default(false)
+  order     Int           @default(0)
+
+  title       Json
+  description Json
+  excerpt     Json?
+
+  coverImage String?
+  images     String[]
+  tags       String[]
+  url        String?
+  client     String?
+  year       Int?
+
+  service   Service?   @relation(fields: [serviceId], references: [id])
+  caseStudy CaseStudy?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([serviceId])
+  @@index([featured])
+  @@index([order])
+}
+
+model CaseStudy {
+  id        String @id @default(cuid())
+  projectId String @unique
+
+  title     Json
+  challenge Json
+  solution  Json
+  results   Json
+  metrics   Json?
+
+  images String[]
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id       String     @id @default(cuid())
+  slug     String     @unique
+  status   BlogStatus @default(DRAFT)
+  featured Boolean    @default(false)
+
+  title       Json
+  excerpt     Json
+  content     Json
+
+  coverImage  String?
+  tags        String[]
+  readTime    Int?
+  authorName  String?
+  authorImage String?
+
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([publishedAt])
+  @@index([featured])
+}
+
+model FAQ {
+  id       String  @id @default(cuid())
+  category String  @default("general")
+  order    Int     @default(0)
+  active   Boolean @default(true)
+
+  question Json
+  answer   Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([order])
+  @@index([active])
+}
+
+model Testimonial {
+  id       String  @id @default(cuid())
+  name     String
+  company  String?
+  role     String?
+  avatar   String?
+  rating   Int     @default(5)
+  featured Boolean @default(false)
+  order    Int     @default(0)
+
+  content Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([featured])
+  @@index([order])
+}
+
+// ─────────────────────────────────────────────
+// BOOKING & CRM
+// ─────────────────────────────────────────────
+
+model Booking {
+  id        String        @id @default(cuid())
+  userId    String?
+  serviceId String?
+  status    BookingStatus @default(PENDING)
+
+  name          String
+  email         String
+  phone         String?
+  company       String?
+  message       String?   @db.Text
+  notes         String?   @db.Text
+
+  date          DateTime
+  timeSlot      String
+  googleEventId String?
+
+  // Confirmation tracking
+  confirmationSentAt DateTime?
+  reminderSentAt     DateTime?
+
+  user    User?    @relation(fields: [userId], references: [id])
+  service Service? @relation(fields: [serviceId], references: [id])
+  lead    Lead?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([serviceId])
+  @@index([status])
+  @@index([date])
+  @@index([email])
+}
+
+model Message {
+  id     String        @id @default(cuid())
+  userId String?
+  status MessageStatus @default(UNREAD)
+
+  name    String
+  email   String
+  phone   String?
+  subject String?
+  message String  @db.Text
+
+  // Email tracking
+  repliedAt DateTime?
+  replyNote String?   @db.Text
+
+  user User? @relation(fields: [userId], references: [id])
+  lead Lead?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([email])
+  @@index([createdAt])
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  source    String?
+  status    LeadStatus @default(NEW)
+  notes     String?    @db.Text
+  value     Float?
+
+  messageId String?  @unique
+  bookingId String?  @unique
+
+  message Message? @relation(fields: [messageId], references: [id])
+  booking Booking? @relation(fields: [bookingId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  active       Boolean  @default(true)
+  source       String?
+  confirmedAt  DateTime?
+  unsubscribedAt DateTime?
+  token        String?  @unique
+
+  subscribedAt DateTime @default(now())
+
+  @@index([email])
+  @@index([active])
+  @@index([token])
+}
+
+// ─────────────────────────────────────────────
+// MEDIA & CONFIG
+// ─────────────────────────────────────────────
+
+model Media {
+  id       String  @id @default(cuid())
+  url      String
+  publicId String  @unique
+  type     String  @default("image")
+  width    Int?
+  height   Int?
+  size     Int?
+  alt      String?
+  folder   String?
+  format   String?
+
+  createdAt DateTime @default(now())
+
+  @@index([type])
+  @@index([folder])
+  @@index([createdAt])
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value Json
+
+  updatedAt DateTime @updatedAt
+
+  @@index([key])
+}
+
+// ─────────────────────────────────────────────
+// LOGGING & RATE LIMITING
+// ─────────────────────────────────────────────
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  level     LogLevel @default(INFO)
+  action    String
+  entity    String?
+  entityId  String?
+  userId    String?
+  userEmail String?
+  ip        String?
+  userAgent String?
+  metadata  Json?
+  error     String?  @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@index([userId])
+  @@index([action])
+  @@index([level])
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  count     Int      @default(1)
+  resetAt   DateTime
+
+  @@index([key])
+  @@index([resetAt])
+}
+
+// ─────────────────────────────────────────────
+// AI CONVERSATIONS
+// ─────────────────────────────────────────────
+
+model AiConversation {
+  id        String      @id @default(cuid())
+  title     String      @default("New Chat")
+  type      String      @default("chat")
+  userId    String?
+  pinned    Boolean     @default(false)
+  messages  AiMessage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model AiMessage {
+  id             String         @id @default(cuid())
+  conversationId String
+  conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String         @db.Text
+  tokens         Int?
+  model          String?
+  metadata       Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}

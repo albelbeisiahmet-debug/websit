@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "siteName": "Target Agency",
+    "defaultTitle": "Target Agency | Digital Marketing & Creative Solutions",
+    "defaultDescription": "Premium digital marketing agency specializing in web development, branding, AI solutions, and growth strategies.",
+    "ogImageAlt": "Target Agency — Digital Marketing"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "caseStudies": "Case Studies",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "contact": "Contact",
+    "bookMeeting": "Book a Meeting",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "logout": "Logout",
+    "aiSolutions": "AI Solutions",
+    "webDevelopment": "Web Development",
+    "branding": "Branding",
+    "digitalMarketing": "Digital Marketing",
+    "socialMedia": "Social Media",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "badge": "Premium Digital Agency",
+    "heading": "We Build Brands That",
+    "headingAccent": "Dominate Markets",
+    "subheading": "Target Agency combines strategy, design, and cutting-edge technology to elevate your brand and drive exponential growth.",
+    "cta": "Start Your Project",
+    "ctaSecondary": "View Our Work",
+    "scrollHint": "Scroll to explore"
+  },
+  "services": {
+    "heading": "Our Services",
+    "subheading": "End-to-end digital solutions engineered for growth",
+    "webDev": {
+      "title": "Web Development",
+      "description": "Pixel-perfect, performance-obsessed websites and web applications built with the latest technologies."
+    },
+    "branding": {
+      "title": "Branding & Identity",
+      "description": "Distinctive visual identities that communicate your brand's values and captivate your audience."
+    },
+    "digitalMarketing": {
+      "title": "Digital Marketing",
+      "description": "Data-driven marketing strategies that expand your reach and convert visitors into loyal customers."
+    },
+    "socialMedia": {
+      "title": "Social Media",
+      "description": "Strategic social media management that builds communities and amplifies your brand voice."
+    },
+    "aiSolutions": {
+      "title": "AI Solutions",
+      "description": "Intelligent automation and AI-powered tools that give your business a competitive edge."
+    },
+    "seo": {
+      "title": "SEO & Growth",
+      "description": "Technical SEO and content strategies that rank you higher and drive sustainable organic growth."
+    },
+    "learnMore": "Learn more",
+    "viewAll": "View all services"
+  },
+  "about": {
+    "heading": "About Target Agency",
+    "subheading": "We are a team of digital strategists, designers, and engineers obsessed with results.",
+    "story": "Founded with a mission to democratize premium digital solutions, Target Agency has grown into a trusted partner for ambitious businesses across Turkey and the Middle East.",
+    "mission": "Our Mission",
+    "missionText": "To empower brands with world-class digital solutions that drive real, measurable growth.",
+    "vision": "Our Vision",
+    "visionText": "To be the most trusted digital agency in the region, known for innovation and exceptional results.",
+    "values": "Our Values",
+    "stats": {
+      "projects": "Projects Delivered",
+      "clients": "Happy Clients",
+      "experience": "Years of Experience",
+      "team": "Team Members"
+    }
+  },
+  "portfolio": {
+    "heading": "Our Portfolio",
+    "subheading": "A selection of our finest work across industries",
+    "viewCase": "View Case Study",
+    "viewProject": "View Project",
+    "allProjects": "All Projects",
+    "filterAll": "All",
+    "noProjects": "No projects found."
+  },
+  "pricing": {
+    "heading": "Transparent Pricing",
+    "subheading": "Choose the plan that fits your ambitions",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "save": "Save 20%",
+    "popular": "Most Popular",
+    "getStarted": "Get Started",
+    "contactUs": "Contact Us",
+    "custom": "Custom",
+    "customText": "Need something unique? Let's talk.",
+    "features": "All features included:",
+    "perMonth": "/month"
+  },
+  "blog": {
+    "heading": "Insights & Ideas",
+    "subheading": "Thought leadership from our team of experts",
+    "readMore": "Read Article",
+    "readTime": "{minutes} min read",
+    "byAuthor": "By {author}",
+    "noArticles": "No articles found.",
+    "searchPlaceholder": "Search articles...",
+    "allCategories": "All Categories"
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "subheading": "Everything you need to know about working with us",
+    "contactPrompt": "Still have questions?",
+    "contactLink": "Contact our team"
+  },
+  "contact": {
+    "heading": "Let's Work Together",
+    "subheading": "Tell us about your project and we'll get back to you within 24 hours.",
+    "name": "Full Name",
+    "namePlaceholder": "John Smith",
+    "email": "Email Address",
+    "emailPlaceholder": "john@company.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+90 500 000 00 00",
+    "subject": "Subject",
+    "subjectPlaceholder": "How can we help?",
+    "message": "Message",
+    "messagePlaceholder": "Tell us about your project...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent! We'll be in touch soon.",
+    "error": "Something went wrong. Please try again.",
+    "orContact": "Or reach us directly",
+    "followUs": "Follow Us"
+  },
+  "booking": {
+    "heading": "Book a Free Consultation",
+    "subheading": "Schedule a 30-minute strategy call with our team.",
+    "selectService": "Select Service",
+    "selectDate": "Select Date",
+    "selectTime": "Select Time",
+    "yourDetails": "Your Details",
+    "name": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company (optional)",
+    "message": "Additional Notes",
+    "confirm": "Confirm Booking",
+    "success": "Booking confirmed! Check your email for details.",
+    "error": "Could not complete booking. Please try again.",
+    "noSlots": "No available slots for this date."
+  },
+  "auth": {
+    "login": "Welcome Back",
+    "loginSub": "Sign in to your account",
+    "register": "Create Account",
+    "registerSub": "Join Target Agency",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "name": "Full Name",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign In",
+    "signUp": "Create Account",
+    "orContinueWith": "Or continue with",
+    "alreadyHaveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "signInLink": "Sign in",
+    "signUpLink": "Sign up"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email",
+    "minLength": "Must be at least {min} characters",
+    "maxLength": "Must be at most {max} characters",
+    "passwordMismatch": "Passwords do not match",
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found",
+    "notFoundDesc": "The page you're looking for doesn't exist.",
+    "backHome": "Back to Home"
+  },
+  "common": {
+    "loading": "Loading...",
+    "learnMore": "Learn More",
+    "viewAll": "View All",
+    "seeMore": "See More",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "next": "Next",
+    "previous": "Previous",
+    "backToTop": "Back to top",
+    "copiedToClipboard": "Copied to clipboard!",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "footer": {
+    "tagline": "Elevating brands through digital excellence.",
+    "company": "Company",
+    "services": "Services",
+    "connect": "Connect",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "allRights": "All rights reserved.",
+    "madeWith": "Made with precision in"
+  }
+}
